@@ -1,0 +1,41 @@
+<footer>
+  <section id="proficiencies" class="proficiencies">
+    <h2 class="section-title">Technical Proficiencies</h2>
+    <p class="section-intro">Core tools and technologies, grouped by area</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Category</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of proficiencies(); track item.tool) {
+            <tr>
+              <td>{{ item.tool }}</td>
+              <td>
+                <span
+                  class="category"
+                  [class.backend]="item.category === 'Backend & Programming'"
+                  [class.tools]="item.category === 'Tools & Design'">
+                  {{ item.category }}
+                </span>
+              </td>
+              <td>
+                <span class="level" [attr.data-level]="item.level">
+                  <span class="level-bar"><span></span><span></span><span></span></span>
+                  {{ item.level }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="copyright">&copy; {{ year }} <strong>{{ fullName() }}</strong>. Built with Angular.</p>
+</footer>

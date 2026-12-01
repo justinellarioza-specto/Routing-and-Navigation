@@ -1,0 +1,20 @@
+<section id="skills">
+  <h2 class="section-title">Key Skills</h2>
+  <p class="section-intro">Click a skill to select it</p>
+
+  <ul class="skill-list">
+    @for (skill of skills(); track skill) {
+      <li>
+        <button
+          type="button"
+          class="skill"
+          [class.active]="selected() === skill"
+          (click)="selectSkill(skill)">
+          <span class="skill-num">{{ $index < 9 ? '0' : '' }}{{ $index + 1 }}</span>
+          <span class="skill-name">{{ skill }}</span>
+          <span class="skill-dot"></span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>

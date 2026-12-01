@@ -1,0 +1,100 @@
+/* Layout owned by the Home page. Section styles live in each child component. */
+.neo-mirai-page {
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+  background: var(--bg-sand);
+  overflow-x: hidden;
+}
+
+.cv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.cv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  min-width: 0;
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.interaction {
+  padding-top: 2.5rem;
+  border-top: 1px solid #2a2825;
+}
+
+.interaction-message {
+  margin: 1rem 0 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(210, 88, 42, 0.14), rgba(255, 255, 255, 0.02));
+  color: var(--text-light);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Orange-tinted photo panel */
+.photo-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 22rem;
+  background: linear-gradient(160deg, #e0693a 0%, var(--orange-deep) 100%);
+}
+
+.photo-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: luminosity;
+}
+
+.photo-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 19, 17, 0) 55%, rgba(21, 19, 17, 0.85) 100%);
+  pointer-events: none;
+}
+
+.vertical-quote {
+  position: absolute;
+  top: 2.5rem;
+  right: 2rem;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  color: var(--text-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 1.75rem;
+  bottom: 1.5rem;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+}
+
+@media (max-width: 62em) {
+  .cv-body {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-panel {
+    min-height: 24rem;
+  }
+}

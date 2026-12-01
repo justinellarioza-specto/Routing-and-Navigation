@@ -1,0 +1,29 @@
+<section class="page-hero not-found">
+  <div class="vertical-subtitle" lang="ja">道に迷っても、帰り道はある。</div>
+  <p class="kicker">Error &middot; Page not found</p>
+
+  <!-- 404 with an eye for the zero -->
+  <p class="code" aria-label="404">
+    <span>4</span>
+    <span class="eye" #eye aria-hidden="true">
+      <span class="pupil" [style.transform]="'translate(' + pupilX() + 'px, ' + pupilY() + 'px)'"></span>
+    </span>
+    <span>4</span>
+  </p>
+
+  <h1>Page not found</h1>
+  <p class="lead">Sorry, <code>{{ badUrl }}</code> does not exist. Even the 404 is looking for it.</p>
+
+  <!-- Ways back -->
+  <nav class="ways-back" aria-label="Pages that do exist">
+    @for (page of pages; track page.path) {
+      <a [routerLink]="page.path" [class.primary]="$first">
+        @if ($first) {
+          &larr;
+        }
+        {{ $first ? 'Back to ' + page.label : page.label }}
+      </a>
+    }
+  </nav>
+</section>
+

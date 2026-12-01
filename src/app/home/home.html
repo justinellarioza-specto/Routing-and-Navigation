@@ -1,0 +1,34 @@
+<div class="neo-mirai-page">
+  <app-header
+    [fullName]="fullName"
+    [location]="location"
+    [email]="email"
+    [phone]="phone"
+    [profile]="profile"
+    [highlights]="highlights" />
+
+  <div class="cv-body">
+    <main class="cv-main">
+      <app-profile-card />
+
+      <app-skills
+        [skills]="skills"
+        (skillSelected)="onSkillSelected($event)" />
+
+      <section id="interaction" class="interaction">
+        <h2 class="section-title">Angular Interaction</h2>
+        <p class="interaction-message">{{ message }}</p>
+      </section>
+    </main>
+
+    <aside class="photo-panel">
+      <img src="reve.jpg" alt="">
+      <div class="vertical-quote">創造は、未来をつくる最初の一歩。</div>
+      <span class="photo-caption">RÊVE — AT WORK</span>
+    </aside>
+  </div>
+
+  <app-footer
+    [fullName]="fullName"
+    [proficiencies]="proficiencies" />
+</div>

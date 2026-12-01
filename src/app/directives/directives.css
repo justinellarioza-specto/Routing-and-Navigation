@@ -1,0 +1,224 @@
+/* Page layout (hero + dark body) lives in styles.css. */
+
+.resume {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Demo cards: flat and outlined, like the About Me box */
+.demo {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--border-dark);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s;
+}
+
+.demo:hover {
+  border-color: #5a4a3e;
+}
+
+.demo .section-title {
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+}
+
+/* Syntax tags: thin orange outline, like the "Angular 22" tag */
+code {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid rgba(210, 88, 42, 0.5);
+  border-radius: 999px;
+  color: var(--orange);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.85em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hint code {
+  border-color: var(--border-dark);
+  color: #bbb;
+}
+
+/* Button: outlined, like the skill buttons */
+button {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-light);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+button:hover {
+  border-color: var(--orange);
+  background: rgba(210, 88, 42, 0.08);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* @if messages */
+.ok,
+.muted,
+.hint {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: #7a7068;
+}
+
+.ok {
+  color: #bbb;
+}
+
+.ok::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* @for project list: numbered rows, like the skill list */
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: project;
+}
+
+ol li {
+  counter-increment: project;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--border-dark);
+  color: #bbb;
+  font-size: 0.95rem;
+}
+
+ol li::before {
+  content: counter(project, decimal-leading-zero);
+  width: 2.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+}
+
+ol li strong {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.tag {
+  margin-left: auto;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  color: var(--orange);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* @switch filter */
+label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7a7068;
+}
+
+select {
+  margin-left: 0.75rem;
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 0.5rem;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d2582a'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+  color: var(--text-light);
+  font: inherit;
+  font-size: 0.9rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+select option {
+  background: var(--bg-dark);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.levels {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levels li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.25rem;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--border-dark);
+  color: #bbb;
+}
+
+.levels li:last-child {
+  border-bottom: 0;
+}
+
+.levels li strong {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* Level badges: same idea as the footer categories (more fill = higher level) */
+.level {
+  display: inline-block;
+  margin-left: auto;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(210, 88, 42, 0.45);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.beginner {
+  color: var(--orange);
+}
+
+.intermediate {
+  background: rgba(210, 88, 42, 0.18);
+  color: #f0a27f;
+}
+
+.advanced {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}

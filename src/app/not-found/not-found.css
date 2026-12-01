@@ -1,0 +1,102 @@
+/* Page layout (hero + dark body) lives in styles.css. */
+
+/* 404 with the eye */
+.code {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 1.5vw, 0.8rem);
+  margin: 0 0 0.5rem;
+  color: #111;
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.eye {
+  display: inline-grid;
+  place-items: center;
+  width: 0.66em;
+  height: 0.9em;
+  border: 0.09em solid #111;
+  border-radius: 50%;
+  background: var(--cream);
+  animation: blink 6s infinite;
+}
+
+.pupil {
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: var(--orange);
+  transition: transform 0.12s ease-out;
+}
+
+/* Bad URL tag */
+code {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid rgba(210, 88, 42, 0.45);
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+/* Ways back: small uppercase links, like the header nav */
+.ways-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.ways-back a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.ways-back a:hover {
+  color: var(--orange);
+}
+
+.ways-back a.primary {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  transition: background 0.2s;
+}
+
+.ways-back a.primary:hover {
+  background: var(--orange);
+}
+
+@keyframes blink {
+  0%, 47%, 50%, 100% {
+    transform: scaleY(1);
+  }
+  48.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye {
+    animation: none;
+  }
+}
+
+/* With no body section, the hero fills the screen below the nav. */
+.not-found {
+  min-height: calc(100vh - 3.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

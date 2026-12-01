@@ -1,0 +1,74 @@
+/* Navigation shell owned by App. It stays on screen on every page. */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0.9rem var(--pad-x);
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.brand {
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topnav ul a {
+  position: relative;
+  display: block;
+  padding: 0.25rem 0;
+  color: #9a9087;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.topnav ul a:hover {
+  color: var(--text-light);
+}
+
+/* Added by routerLinkActive when the link matches the current URL. */
+.topnav ul a.active {
+  color: var(--orange);
+}
+
+.topnav ul a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+@media (max-width: 37.5em) {
+  .topnav {
+    padding: 0.75rem 1.1rem;
+  }
+}

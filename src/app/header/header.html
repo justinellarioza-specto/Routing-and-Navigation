@@ -1,0 +1,28 @@
+<section class="intro">
+  <div class="vertical-subtitle">未来を描き、共に創る。</div>
+
+  <div class="intro-content">
+    <h1>{{ fullName() }}</h1>
+    <div class="location-badge">{{ location() }}</div>
+
+    <h2 class="profile-label">Personal Profile</h2>
+    <p class="intro-description">{{ profile() }}</p>
+
+    <div class="contact">
+      <span>PHONE: {{ phone() }}</span>
+      <span>EMAIL: <a [href]="'mailto:' + email()">{{ email() }}</a></span>
+    </div>
+  </div>
+
+  <aside class="summary-card" aria-label="Profile summary">
+    <h2 class="summary-title">Profile Summary</h2>
+    <dl class="summary-list">
+      @for (item of highlights(); track item.label) {
+        <div class="summary-row">
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      }
+    </dl>
+  </aside>
+</section>

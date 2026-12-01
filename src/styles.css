@@ -1,1 +1,156 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles: apply to every component in the application. */
+
+/* Shared design tokens */
+:root {
+  --bg-sand: #ece4d2;
+  --cream: #f6f0e3;
+  --bg-dark: #151311;
+  --orange: #d2582a;
+  --orange-deep: #a8431c;
+  --orange-soft: rgba(210, 88, 42, 0.12);
+  --text-main: #1c1a17;
+  --text-muted: #5c544a;
+  --text-light: #f4f0ea;
+  --border-warm: #d6c8ae;
+  --border-dark: #3a352f;
+  --pad-x: clamp(1.25rem, 5vw, 5rem);
+  --pad-y: clamp(2rem, 5vw, 3.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-sand);
+  color: var(--text-main);
+  font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Page container, shared by the Data Binding, Directives and 404 pages. */
+.resume {
+  max-width: 56rem;
+  margin: 2.5rem auto;
+  padding: 0 2rem;
+}
+
+/* ---------- Shared page layout (same look as the Home hero) ---------- */
+
+/* Sand hero band at the top of each page */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) * 0.9);
+  padding-left: calc(var(--pad-x) + 1.5rem);
+  background:
+    radial-gradient(circle at 88% 25%, rgba(210, 88, 42, 0.22), transparent 45%),
+    linear-gradient(160deg, #efe7d4 0%, #e2c7a0 100%);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.page-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.page-hero .lead {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3a342d;
+}
+
+.page-hero .lead em {
+  font-style: normal;
+  color: var(--orange-deep);
+}
+
+/* Small orange label above the title */
+.kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* Vertical Japanese line, like the Home page */
+.vertical-subtitle {
+  position: absolute;
+  left: calc(var(--pad-x) / 2 - 0.25rem);
+  top: var(--pad-y);
+  writing-mode: vertical-rl;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--orange-deep);
+}
+
+/* Dark body below the hero, like the Home CV body */
+.page-body {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--pad-y) var(--pad-x);
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.page-body .resume {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Shared heading style, used by Skills, Footer and the interaction section. */
+.section-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.section-intro {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  opacity: 0.65;
+}
+
+@media (max-width: 62em) {
+  .vertical-subtitle {
+    display: none;
+  }
+
+  .page-hero {
+    padding-left: var(--pad-x);
+  }
+}
+
+@media (max-width: 37.5em) {
+  .resume {
+    margin: 1.5rem auto;
+    padding: 0 1.1rem;
+  }
+}
